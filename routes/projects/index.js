@@ -1,7 +1,7 @@
 const express = require('express')
 const router = express.Router()
 const Joi = require('joi')
-const htmlToImage = require('node-html-to-image')
+// const htmlToImage = require('node-html-to-image')
 const hashStringToColor = require('../../custom/hash-string-color')
 const bufferType = require('buffer-type')
 const invert = require('invert-color')
@@ -439,10 +439,11 @@ const ProjectStatistics = {
 async function letterAvatar (title, cursive) {
   const color = hashStringToColor(title)
   const font = cursive ? 'Brush Script MT' : 'Lato, sans-serif'
-  const iconImg = await htmlToImage({
-    html: `<html style="width:256px;height:256px;background-color:${color};color:${invert(color, true)};font-size:128px;font-family:${font}">
-    <body style="display:flex;justify-content:center;align-items:center;">${title.toUpperCase()[0]}</body></html>`
-  })
+//   const iconImg = await htmlToImage({
+//     html: `<html style="width:256px;height:256px;background-color:${color};color:${invert(color, true)};font-size:128px;font-family:${font}">
+//     <body style="display:flex;justify-content:center;align-items:center;">${title.toUpperCase()[0]}</body></html>`
+//   })
+  const iconImage = ''
   return Buffer.from(iconImg || '', 'binary')
 }
 async function thumbnailBase64 (url, title, preferLetter, cursiveLetter) {

@@ -41,7 +41,7 @@ describe('adminAPIKeyMiddleware behaves as expected', () => {
     const reqBody = { api_token: process.env.ADMIN_API_KEY }
     const next = jest.fn()
     adminAPIKeyMiddleware({ body: reqBody }, null, next)
-    expect(next).toBeCalled()
+    expect(next).toHaveBeenCalled()
   })
   test('status is 400 and response is sent when token is wrong', () => {
     const headers = { 'api-token': 'foo' }
@@ -49,6 +49,6 @@ describe('adminAPIKeyMiddleware behaves as expected', () => {
     response.send = jest.fn()
     adminAPIKeyMiddleware({ headers }, response)
     expect(response.status).toBe(400)
-    expect(response.send).toBeCalled()
+    expect(response.send).toHaveBeenCalled()
   })
 })

@@ -67,7 +67,7 @@ describe('PUT /admin/filter/entry', () => {
       })
 
     expect(status).toBe(200)
-    expect(FilterEntries.findByIdAndUpdate).toBeCalled()
+    expect(FilterEntries.findByIdAndUpdate).toHaveBeenCalled()
     expect(response.success).toBe(true)
     expect(response.data).toEqual(sampleItem)
   })

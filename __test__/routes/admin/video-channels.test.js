@@ -66,7 +66,7 @@ describe('PUT /admin/video-channels', () => {
       })
 
     expect(status).toBe(200)
-    expect(VideoChannels.findByIdAndUpdate).toBeCalled()
+    expect(VideoChannels.findByIdAndUpdate).toHaveBeenCalled()
     expect(response.success).toBe(true)
     expect(response.data).toEqual(sampleItem)
   })
